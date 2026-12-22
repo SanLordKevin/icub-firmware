@@ -38,6 +38,7 @@
     
 //    #define EMBOT_ENABLE_hw_button
     #define EMBOT_ENABLE_hw_can
+    #define EMBOT_ENABLE_hw_can_one
     #define EMBOT_ENABLE_hw_flash
 
     #define EMBOT_ENABLE_hw_eth

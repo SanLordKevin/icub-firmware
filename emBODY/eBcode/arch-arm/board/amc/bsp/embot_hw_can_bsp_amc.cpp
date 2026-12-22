@@ -80,12 +80,32 @@ namespace embot::hw::can {
         
     constexpr BSP thebsp {        
         // maskofsupported
-        mask::pos2mask<uint32_t>(CAN::one), // | mask::pos2mask<uint32_t>(CAN::two),        
+        0 |
+#if defined(EMBOT_ENABLE_hw_can_one)
+        mask::pos2mask<uint32_t>(CAN::one) | 
+#endif  
+#if defined(EMBOT_ENABLE_hw_can_two)   
+        mask::pos2mask<uint32_t>(CAN::two) |
+#endif        
+        0,        
         // properties
         {{
-            &can1p //, &can2p           
+            &can1p,
+            &can2p     // or also &can2p           
         }}        
     };
+
+
+    void Error_Handler(const char *msg)
+    {
+        const char *more {"generic"};
+        const char *c = (nullptr != msg) ? msg : more;       
+        for(;;)
+        {            
+            embot::core::print("Error_Handler() called for CAN:" + std::string(c));
+            embot::core::wait(1000000);            
+        }
+    }
     
     
     void s_FDCAN1_Init(void)
@@ -120,7 +140,7 @@ namespace embot::hw::can {
         hfdcan1.Init.TxElmtSize = FDCAN_DATA_BYTES_8;
         if (HAL_FDCAN_Init(&hfdcan1) != HAL_OK)
         {
-            Error_Handler();
+            embot::hw::can::Error_Handler("init CAN1");
         }
     }
     
@@ -156,7 +176,7 @@ namespace embot::hw::can {
         hfdcan2.Init.TxElmtSize = FDCAN_DATA_BYTES_8;
         if (HAL_FDCAN_Init(&hfdcan2) != HAL_OK)
         {
-            Error_Handler();
+            embot::hw::can::Error_Handler("init CAN2");
         }
     }    
     
