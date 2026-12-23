@@ -172,48 +172,33 @@ extern "C"
     {
       if(tim_baseHandle->Instance==TIM13)
       {
-      /* USER CODE BEGIN TIM13_MspInit 0 */
-
-      /* USER CODE END TIM13_MspInit 0 */
         /* TIM13 clock enable */
         __HAL_RCC_TIM13_CLK_ENABLE();
 
         /* TIM13 interrupt Init */
         HAL_NVIC_SetPriority(TIM8_UP_TIM13_IRQn, 0, 0);
         HAL_NVIC_EnableIRQ(TIM8_UP_TIM13_IRQn);
-      /* USER CODE BEGIN TIM13_MspInit 1 */
 
-      /* USER CODE END TIM13_MspInit 1 */
       }
       else if(tim_baseHandle->Instance==TIM15)
       {
-      /* USER CODE BEGIN TIM15_MspInit 0 */
-
-      /* USER CODE END TIM15_MspInit 0 */
         /* TIM15 clock enable */
         __HAL_RCC_TIM15_CLK_ENABLE();
 
         /* TIM15 interrupt Init */
         HAL_NVIC_SetPriority(TIM15_IRQn, 0, 0);
         HAL_NVIC_EnableIRQ(TIM15_IRQn);
-      /* USER CODE BEGIN TIM15_MspInit 1 */
-
-      /* USER CODE END TIM15_MspInit 1 */
+        
       }
       else if(tim_baseHandle->Instance==TIM16)
       {
-      /* USER CODE BEGIN TIM16_MspInit 0 */
-
-      /* USER CODE END TIM16_MspInit 0 */
         /* TIM15 clock enable */
         __HAL_RCC_TIM16_CLK_ENABLE();
 
         /* TIM16 interrupt Init */
         HAL_NVIC_SetPriority(TIM16_IRQn, 0, 0);
         HAL_NVIC_EnableIRQ(TIM16_IRQn);
-      /* USER CODE BEGIN TIM15_MspInit 1 */
-
-      /* USER CODE END TIM15_MspInit 1 */
+        
       }
     }
 
@@ -222,45 +207,30 @@ extern "C"
 
       if(tim_baseHandle->Instance==TIM13)
       {
-      /* USER CODE BEGIN TIM13_MspDeInit 0 */
-
-      /* USER CODE END TIM13_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_TIM13_CLK_DISABLE();
 
         /* TIM13 interrupt Deinit */
         HAL_NVIC_DisableIRQ(TIM8_UP_TIM13_IRQn);
-      /* USER CODE BEGIN TIM13_MspDeInit 1 */
 
-      /* USER CODE END TIM13_MspDeInit 1 */
       }
       else if(tim_baseHandle->Instance==TIM15)
       {
-      /* USER CODE BEGIN TIM15_MspDeInit 0 */
-
-      /* USER CODE END TIM15_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_TIM15_CLK_DISABLE();
 
         /* TIM15 interrupt Deinit */
         HAL_NVIC_DisableIRQ(TIM15_IRQn);
-      /* USER CODE BEGIN TIM15_MspDeInit 1 */
 
-      /* USER CODE END TIM15_MspDeInit 1 */
       }
       else if(tim_baseHandle->Instance==TIM16)
       {
-      /* USER CODE BEGIN TIM16_MspDeInit 0 */
-
-      /* USER CODE END TIM16_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_TIM16_CLK_DISABLE();
 
         /* TIM16 interrupt Deinit */
         HAL_NVIC_DisableIRQ(TIM16_IRQn);
-      /* USER CODE BEGIN TIM16_MspDeInit 1 */
 
-      /* USER CODE END TIM16_MspDeInit 1 */
       }
     }
 }

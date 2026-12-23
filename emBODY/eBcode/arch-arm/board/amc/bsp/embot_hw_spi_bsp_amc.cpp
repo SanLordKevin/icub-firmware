@@ -440,11 +440,7 @@ extern "C"
       }        
       else if(spiHandle->Instance==SPI5)
       {
-      /* USER CODE BEGIN SPI5_MspInit 0 */
-
-      /* USER CODE END SPI5_MspInit 0 */
-      /** Initializes the peripherals clock
-      */
+        /** Initializes the peripherals clock*/
         PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SPI5;
         PeriphClkInitStruct.Spi45ClockSelection = RCC_SPI45CLKSOURCE_D2PCLK1;
         if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
@@ -486,18 +482,11 @@ extern "C"
         /* SPI5 interrupt Init */
         HAL_NVIC_SetPriority(SPI5_IRQn, 0, 0);
         HAL_NVIC_EnableIRQ(SPI5_IRQn);
-      /* USER CODE BEGIN SPI5_MspInit 1 */
 
-      /* USER CODE END SPI5_MspInit 1 */
       }
       else if(spiHandle->Instance==SPI6)
       {
-      /* USER CODE BEGIN SPI6_MspInit 0 */
-
-      /* USER CODE END SPI6_MspInit 0 */
-
-      /** Initializes the peripherals clock
-      */
+        /** Initializes the peripherals clock*/
         PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SPI6;
         PeriphClkInitStruct.Spi6ClockSelection = RCC_SPI6CLKSOURCE_D3PCLK1;
         if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
@@ -542,9 +531,6 @@ extern "C"
         /* SPI6 interrupt Init */
         HAL_NVIC_SetPriority(SPI6_IRQn, 0, 0);
         HAL_NVIC_EnableIRQ(SPI6_IRQn);
-      /* USER CODE BEGIN SPI6_MspInit 1 */
-
-      /* USER CODE END SPI6_MspInit 1 */
       }
     }    
 
@@ -586,9 +572,6 @@ extern "C"
         }        
       else if(spiHandle->Instance==SPI5)
       {
-      /* USER CODE BEGIN SPI5_MspDeInit 0 */
-
-      /* USER CODE END SPI5_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_SPI5_CLK_DISABLE();
 
@@ -603,15 +586,10 @@ extern "C"
 
         /* SPI5 interrupt Deinit */
         HAL_NVIC_DisableIRQ(SPI5_IRQn);
-      /* USER CODE BEGIN SPI5_MspDeInit 1 */
 
-      /* USER CODE END SPI5_MspDeInit 1 */
       }
       else if(spiHandle->Instance==SPI6)
       {
-      /* USER CODE BEGIN SPI6_MspDeInit 0 */
-
-      /* USER CODE END SPI6_MspDeInit 0 */
         /* Peripheral clock disable */
         __HAL_RCC_SPI6_CLK_DISABLE();
 
@@ -635,9 +613,7 @@ extern "C"
 
         /* SPI6 interrupt Deinit */
         HAL_NVIC_DisableIRQ(SPI6_IRQn);
-      /* USER CODE BEGIN SPI6_MspDeInit 1 */
 
-      /* USER CODE END SPI6_MspDeInit 1 */
       }
     }
     
